@@ -1,0 +1,19 @@
+# Λειτουργικό σύστημα
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Αρχεία υποβολής και backups
+*.zip
+*.rar
+*.bak
+~$*.docx
+
+# Logs και προσωρινά
+*.log
+tmp/
