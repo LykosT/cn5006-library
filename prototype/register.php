@@ -172,12 +172,12 @@ require_once __DIR__ . '/includes/header.php';
             <?php // Κενή αρχική επιλογή. Μαζί με το required αναγκάζει τον χρήστη να διαλέξει ρόλο. 
             ?>
             <option value="">Επίλεξε ρόλο</option>
-            <?php // Επιλογή μέλους. Το selected τη διατηρεί αν η φόρμα ξαναεμφανιστεί με σφάλματα. 
+            <?php // Επιλογή μέλους. Το selected τη διατηρεί αν η φόρμα ξαναεμφανιστεί με σφάλματα. Το data-hint το δείχνει η JS ως υπόδειξη, χωρίς να αποκαλύπτει τον κωδικό. 
             ?>
-            <option value="<?= ROLE_MEMBER ?>" <?= $roleId === ROLE_MEMBER ? 'selected' : '' ?>>Μέλος</option>
+            <option value="<?= ROLE_MEMBER ?>" data-hint="Χρειάζεσαι τον κωδικό εγγραφής μελών, που δίνει η βιβλιοθήκη." <?= $roleId === ROLE_MEMBER ? 'selected' : '' ?>>Μέλος</option>
             <?php // Επιλογή βιβλιοθηκονόμου, με την ίδια λογική. 
             ?>
-            <option value="<?= ROLE_LIBRARIAN ?>" <?= $roleId === ROLE_LIBRARIAN ? 'selected' : '' ?>>Βιβλιοθηκονόμος
+            <option value="<?= ROLE_LIBRARIAN ?>" data-hint="Χρειάζεσαι τον κωδικό εγγραφής προσωπικού, που δίνει η διεύθυνση της βιβλιοθήκης." <?= $roleId === ROLE_LIBRARIAN ? 'selected' : '' ?>>Βιβλιοθηκονόμος
             </option>
         </select>
     </p>
@@ -197,6 +197,9 @@ require_once __DIR__ . '/includes/header.php';
 <?php // Οδηγεί στη σύνδεση όσους έχουν ήδη λογαριασμό. 
 ?>
 <p>Έχεις ήδη λογαριασμό; <a href="<?= BASE_URL ?>login.php">Σύνδεση</a></p>
+
+<?php // Φορτώνει τον έλεγχο της φόρμας στον browser. Το defer τον εκτελεί αφού φορτωθεί όλη η σελίδα, ώστε να βρίσκει τα πεδία. ?>
+<script src="<?= BASE_URL ?>js/validation.js" defer></script>
 
 <?php // Εμφανίζει το κοινό υποσέλιδο και κλείνει την HTML. 
 ?>
