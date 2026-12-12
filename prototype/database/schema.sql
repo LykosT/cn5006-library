@@ -1,3 +1,6 @@
+create database if not exists library_db character set utf8mb4 collate utf8mb4_unicode_ci;
+use library_db;
+
 create table roles (
     role_id int auto_increment primary key,
     role_name varchar(50) not null unique
