@@ -12,7 +12,8 @@ $pageTitle = $pageTitle ?? 'Βιβλιοθήκη';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Βιβλιοθήκη</title>
+    <?php // Ο τίτλος στην καρτέλα του browser, διαφορετικός για κάθε σελίδα. Η htmlspecialchars τον δείχνει ως απλό κείμενο, ώστε να μην εκτελεστεί κώδικας. ?>
+    <title><?= htmlspecialchars($pageTitle) ?></title>
     <?php // Συνδέει το κοινό αρχείο CSS, ώστε όλες οι σελίδες να έχουν την ίδια εμφάνιση. ?>
     <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
 </head>
