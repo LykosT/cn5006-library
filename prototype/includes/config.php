@@ -21,8 +21,13 @@ define('DB_USER', 'root');
 // Ο κωδικός της βάσης. Είναι κενός, όπως τον έχει από προεπιλογή το XAMPP.
 define('DB_PASS', '');
 
-// Η βασική διαδρομή της εφαρμογής. Με αυτήν οι σύνδεσμοι δουλεύουν σωστά από οποιονδήποτε υποφάκελο.
-define('BASE_URL', '/cn5006/prototype/');
+// Η βασική διαδρομή της εφαρμογής υπολογίζεται αυτόματα, ώστε οι σύνδεσμοι να δουλεύουν όπου κι αν μπει ο φάκελος στον server.
+// Ο φάκελος που σερβίρει ο Apache (π.χ. C:/xampp/htdocs). Η realpath δίνει την πλήρη διαδρομή και η str_replace κάνει τα \ των Windows σε /.
+$documentRoot = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']));
+// Ο φάκελος της εφαρμογής (prototype), ένα επίπεδο πάνω από το includes όπου βρίσκεται αυτό το αρχείο.
+$appFolder = str_replace('\\', '/', dirname(__DIR__));
+// Αφαιρεί τον φάκελο του Apache από την αρχή και κρατά το υπόλοιπο, π.χ. /cn5006/prototype/.
+define('BASE_URL', substr($appFolder, strlen($documentRoot)) . '/');
 
 // Το id του μέλους, ίδιο με τον πίνακα roles. Γράφουμε όνομα αντί για σκέτο 1, για να διαβάζεται ο κώδικας.
 define('ROLE_MEMBER', 1);
