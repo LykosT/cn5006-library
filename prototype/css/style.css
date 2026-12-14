@@ -1,0 +1,381 @@
+/* Στυλ της εφαρμογής. Πρώτα γράφουμε το στυλ για κινητό
+   και μετά, με τα @media, τις αλλαγές για tablet και υπολογιστή. */
+
+/* Τα βασικά χρώματα, για να τα αλλάζουμε σε ένα σημείο. */
+:root {
+  --main-color: #2f5d8a;
+  --dark-color: #234868;
+  --error-color: #b42318;
+  --success-color: #1e6b3a;
+  --warning-color: #8a5a00;
+}
+
+/* Το πλάτος των στοιχείων μετράει μαζί με το padding και το border. */
+* {
+  box-sizing: border-box;
+}
+
+/* Γραμματοσειρά και φόντο της σελίδας. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #f5f7fa;
+}
+
+/* Οι εικόνες δεν βγαίνουν έξω από την οθόνη. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Οι σύνδεσμοι στο βασικό χρώμα. */
+a {
+  color: var(--main-color);
+}
+
+/* Ο μεγάλος τίτλος κάθε σελίδας, σε μέγεθος που χωράει στο κινητό. */
+h1 {
+  font-size: 28px;
+  margin-top: 0;
+}
+
+/* ---------- Μενού ---------- */
+
+/* Το πάνω μέρος της σελίδας. */
+header {
+  background-color: var(--main-color);
+}
+
+/* Στο κινητό κάθε σύνδεσμος του μενού είναι σε δική του γραμμή. */
+header nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px 16px;
+}
+
+/* Όταν περνάει το ποντίκι από πάνω. */
+header nav a:hover {
+  background-color: var(--dark-color);
+}
+
+/* ---------- Περιεχόμενο και υποσέλιδο ---------- */
+
+/* Το κύριο περιεχόμενο της σελίδας. */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Το υποσέλιδο. */
+footer {
+  text-align: center;
+  color: #666;
+  padding: 16px;
+  border-top: 1px solid #ccc;
+}
+
+/* ---------- Κουμπιά ---------- */
+
+/* Τα κουμπιά και οι σύνδεσμοι με κλάση button. */
+button,
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  color: white;
+  background-color: var(--main-color);
+  border: 2px solid var(--main-color);
+  border-radius: 6px;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Όταν περνάει το ποντίκι από πάνω. */
+button:hover,
+.button:hover {
+  color: white;
+  background-color: var(--dark-color);
+}
+
+/* Κουμπί με άσπρο φόντο (π.χ. «Εγγραφή» στην αρχική). */
+.button-secondary {
+  color: var(--main-color);
+  background-color: white;
+}
+
+/* ---------- Φόρμες ---------- */
+
+/* Το λευκό πλαίσιο της φόρμας. */
+form {
+  background-color: white;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+/* Η ετικέτα πάνω από κάθε πεδίο. */
+label {
+  display: block;
+  font-weight: bold;
+}
+
+/* Τα πεδία πιάνουν όλο το πλάτος. */
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Το κουμπί της φόρμας πιάνει όλο το πλάτος στο κινητό. */
+form button {
+  width: 100%;
+}
+
+/* Το μικρό κουμπί «Εμφάνιση» του κωδικού. */
+.toggle-password {
+  width: auto;
+  margin-top: 6px;
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--main-color);
+  background-color: white;
+}
+
+/* Πεδίο με λάθος (το βάζει η JavaScript). */
+.is-invalid {
+  border-color: var(--error-color);
+}
+
+/* Το μήνυμα λάθους κάτω από το πεδίο (το βάζει η JavaScript). */
+.field-error {
+  display: block;
+  font-size: 14px;
+  color: var(--error-color);
+}
+
+/* Η υπόδειξη κάτω από τον ρόλο. */
+.field-hint {
+  display: block;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Η ένδειξη ισχύος του κωδικού. */
+.password-strength {
+  display: block;
+  font-size: 14px;
+}
+
+/* Αδύναμος κωδικός: κόκκινο. */
+.strength-weak {
+  color: var(--error-color);
+}
+
+/* Μέτριος κωδικός: πορτοκαλί. */
+.strength-medium {
+  color: var(--warning-color);
+}
+
+/* Ισχυρός κωδικός: πράσινο. */
+.strength-strong {
+  color: var(--success-color);
+}
+
+/* ---------- Μηνύματα ---------- */
+
+/* Μήνυμα λάθους από τον server. */
+.errors {
+  color: var(--error-color);
+  background-color: #fdecea;
+  padding: 12px 12px 12px 30px;
+  border-radius: 6px;
+}
+
+/* Μήνυμα επιτυχίας. */
+.success {
+  color: var(--success-color);
+  background-color: #e6f4ea;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+/* Το σλόγκαν κάτω από τον τίτλο των πληροφοριών. */
+.slogan {
+  font-size: 1.15rem;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--main-color);
+  border-left: 4px solid var(--main-color);
+  padding-left: 12px;
+}
+
+/* Ενημέρωση (π.χ. «θα υλοποιηθεί στο Μέρος Β΄»). */
+.notice {
+  color: var(--warning-color);
+  background-color: #fff4e0;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+/* ---------- Κάρτες ---------- */
+
+/* Λευκό κουτί για πληροφορίες. */
+.card {
+  display: block;
+  background-color: white;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  border-left: 4px solid var(--main-color);
+}
+
+/* Ο τίτλος της κάρτας. */
+.card h3 {
+  margin-top: 0;
+}
+
+/* ---------- Αρχική σελίδα ---------- */
+
+/* Η πρώτη ενότητα με τον τίτλο και τα κουμπιά. */
+.hero {
+  background-color: white;
+  padding: 20px;
+  border-radius: 6px;
+  border-top: 6px solid var(--main-color);
+}
+
+/* Τα κουμπιά στο κινητό είναι το ένα κάτω από το άλλο. */
+.hero-actions .button {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Η ενότητα με τις εικόνες. */
+.gallery {
+  margin: 16px 0;
+}
+
+/* Κάθε εικόνα σε λευκό κουτί. */
+.gallery figure {
+  margin: 0 0 16px 0;
+  background-color: white;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* Οι δύο φωτογραφίες έχουν το ίδιο σχήμα, ώστε να φαίνονται ίσες δίπλα δίπλα. */
+.gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+/* Ο χάρτης. Χωρίς ύψος δεν εμφανίζεται. */
+#map {
+  height: 300px;
+}
+
+/* ---------- Ο λογαριασμός μου ---------- */
+
+/* Η ετικέτα με τον ρόλο του χρήστη. */
+.role-badge {
+  color: white;
+  background-color: var(--main-color);
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+/* Οι κάρτες του μενού είναι σύνδεσμοι, χωρίς υπογράμμιση. */
+.dashboard-menu .card {
+  color: #222;
+  text-decoration: none;
+}
+
+/* Ο τίτλος και η περιγραφή της κάρτας σε δύο γραμμές. */
+.dashboard-menu .card strong {
+  display: block;
+  color: var(--main-color);
+}
+
+/* Όταν περνάει το ποντίκι από πάνω. */
+.dashboard-menu .card:hover {
+  background-color: #eaf1f8;
+}
+
+/* ---------- Σελίδα 403 ---------- */
+
+/* Το κουτί της σελίδας «Forbidden Action». */
+.forbidden {
+  text-align: center;
+  background-color: white;
+  padding: 20px;
+  border-radius: 6px;
+  border-top: 6px solid var(--error-color);
+}
+
+/* Ο τίτλος της σελίδας 403. */
+.forbidden h1 {
+  color: var(--error-color);
+}
+
+/* ---------- Tablet (από 768px) ---------- */
+@media (min-width: 768px) {
+  /* Το μενού γίνεται οριζόντιο. */
+  header nav {
+    display: flex;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Η φόρμα δεν πιάνει όλο το πλάτος. */
+  form {
+    max-width: 480px;
+  }
+
+  /* Το κουμπί της φόρμας παίρνει το κανονικό του πλάτος. */
+  form button {
+    width: auto;
+  }
+
+  /* Τα κουμπιά της αρχικής το ένα δίπλα στο άλλο. */
+  .hero-actions .button {
+    display: inline-block;
+  }
+
+  /* Οι κάρτες και οι εικόνες σε δύο στήλες. */
+  .cards,
+  .dashboard-menu,
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* Χωρίς κενό κάτω, γιατί το gap κάνει ήδη την απόσταση. */
+  .cards .card,
+  .dashboard-menu .card,
+  .gallery figure {
+    margin: 0;
+  }
+
+  /* Ψηλότερος χάρτης. */
+  #map {
+    height: 450px;
+  }
+}
+
+/* ---------- Υπολογιστής (από 1024px) ---------- */
+@media (min-width: 1024px) {
+  /* Οι κάρτες πληροφοριών σε τρεις στήλες. */
+  .cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
